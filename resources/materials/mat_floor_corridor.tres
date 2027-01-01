@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "mat_floor_corridor"
+albedo_color = Color(0.14, 0.155, 0.15, 1)
+roughness = 0.7
+metallic = 0.05
