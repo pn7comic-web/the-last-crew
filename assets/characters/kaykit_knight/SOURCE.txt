@@ -1,0 +1,9 @@
+KayKit - Character Pack: Adventurers (v1.0)
+Author: Kay Lousberg - https://www.kaylousberg.com
+Source: https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0
+License: Creative Commons Zero 1.0 Universal (CC0) - see LICENSE.txt
+
+File used: addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb
+The GLB is a stylised low-poly, rigged and animated human character.
+Animations used by the game: Idle, Walking_A, Running_A.
+Weapon and shield meshes that ship inside the GLB are hidden by player_controller.gd.

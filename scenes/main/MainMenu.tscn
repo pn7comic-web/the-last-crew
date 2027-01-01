@@ -1,0 +1,234 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/main_menu.gd" id="ext1_mainmenu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsMenu.tscn" id="ext11_SettingsMenu"]
+
+[sub_resource type="Gradient" id="sub2_Gradient"]
+colors = PackedColorArray(0.075, 0.115, 0.12, 1, 0.022, 0.034, 0.038, 1, 0.006, 0.008, 0.01, 1)
+offsets = PackedFloat32Array(0, 0.5, 1)
+
+[sub_resource type="GradientTexture2D" id="sub3_GradientTextur"]
+gradient = SubResource("sub2_Gradient")
+width = 512
+height = 288
+fill = 1
+fill_from = Vector2(0.3, 0.4)
+fill_to = Vector2(1.1, 1.15)
+
+[sub_resource type="Gradient" id="sub4_Gradient"]
+colors = PackedColorArray(0.6, 0.1, 0.06, 0.55, 0.35, 0.04, 0.025, 0.18, 0.0, 0.0, 0.0, 0.0)
+offsets = PackedFloat32Array(0, 0.45, 1)
+
+[sub_resource type="GradientTexture2D" id="sub5_GradientTextur"]
+gradient = SubResource("sub4_Gradient")
+width = 256
+height = 144
+fill = 1
+fill_from = Vector2(0.0, 1.0)
+fill_to = Vector2(0.8, 0.15)
+
+[sub_resource type="StyleBoxFlat" id="sub6_StyleBoxFlat"]
+content_margin_left = 26
+content_margin_top = 12
+content_margin_right = 26
+content_margin_bottom = 12
+bg_color = Color(0.055, 0.07, 0.075, 0.85)
+border_color = Color(0.34, 0.38, 0.38, 0.65)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="sub7_StyleBoxFlat"]
+content_margin_left = 26
+content_margin_top = 12
+content_margin_right = 26
+content_margin_bottom = 12
+bg_color = Color(0.2, 0.075, 0.06, 0.92)
+border_color = Color(0.86, 0.33, 0.26, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="sub8_StyleBoxFlat"]
+content_margin_left = 26
+content_margin_top = 12
+content_margin_right = 26
+content_margin_bottom = 12
+bg_color = Color(0.36, 0.1, 0.075, 0.95)
+border_color = Color(0.95, 0.42, 0.33, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="sub9_StyleBoxFlat"]
+content_margin_left = 26
+content_margin_top = 12
+content_margin_right = 26
+content_margin_bottom = 12
+bg_color = Color(0.11, 0.06, 0.055, 0.9)
+border_color = Color(0.86, 0.33, 0.26, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="sub10_StyleBoxFlat"]
+content_margin_left = 26
+content_margin_top = 12
+content_margin_right = 26
+content_margin_bottom = 12
+bg_color = Color(0.05, 0.055, 0.06, 0.6)
+border_color = Color(0.25, 0.27, 0.27, 0.4)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("ext1_mainmenu")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("sub3_GradientTextur")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="RedGlow" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("sub5_GradientTextur")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 72
+theme_override_constants/margin_right = 96
+theme_override_constants/margin_bottom = 84
+
+[node name="Layout" type="VBoxContainer" parent="./Margin"]
+theme_override_constants/separation = 6
+alignment = 0
+
+[node name="TitleLabel" type="Label" parent="./Margin/Layout"]
+text = "THE LAST CREW"
+theme_override_colors/font_color = Color(0.93, 0.91, 0.86, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 96
+
+[node name="SubtitleLabel" type="Label" parent="./Margin/Layout"]
+text = "SE7ENVERSE GAMES   |   FOUNDATION BUILD"
+theme_override_colors/font_color = Color(0.8, 0.3, 0.24, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Spacer" type="Control" parent="./Margin/Layout"]
+custom_minimum_size = Vector2(0, 60)
+
+[node name="Buttons" type="VBoxContainer" parent="./Margin/Layout"]
+custom_minimum_size = Vector2(360, 0)
+size_flags_horizontal = 0
+theme_override_constants/separation = 14
+
+[node name="NewGameButton" type="Button" parent="./Margin/Layout/Buttons"]
+custom_minimum_size = Vector2(360, 62.0)
+theme_override_colors/font_color = Color(0.9, 0.88, 0.82, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 26
+alignment = 0
+theme_override_styles/normal = SubResource("sub6_StyleBoxFlat")
+theme_override_styles/hover = SubResource("sub7_StyleBoxFlat")
+theme_override_styles/pressed = SubResource("sub8_StyleBoxFlat")
+theme_override_styles/focus = SubResource("sub9_StyleBoxFlat")
+theme_override_styles/disabled = SubResource("sub10_StyleBoxFlat")
+text = "NEW GAME"
+
+[node name="SettingsButton" type="Button" parent="./Margin/Layout/Buttons"]
+custom_minimum_size = Vector2(360, 62.0)
+theme_override_colors/font_color = Color(0.9, 0.88, 0.82, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 26
+alignment = 0
+theme_override_styles/normal = SubResource("sub6_StyleBoxFlat")
+theme_override_styles/hover = SubResource("sub7_StyleBoxFlat")
+theme_override_styles/pressed = SubResource("sub8_StyleBoxFlat")
+theme_override_styles/focus = SubResource("sub9_StyleBoxFlat")
+theme_override_styles/disabled = SubResource("sub10_StyleBoxFlat")
+text = "SETTINGS"
+
+[node name="ExitButton" type="Button" parent="./Margin/Layout/Buttons"]
+custom_minimum_size = Vector2(360, 62.0)
+theme_override_colors/font_color = Color(0.9, 0.88, 0.82, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 26
+alignment = 0
+theme_override_styles/normal = SubResource("sub6_StyleBoxFlat")
+theme_override_styles/hover = SubResource("sub7_StyleBoxFlat")
+theme_override_styles/pressed = SubResource("sub8_StyleBoxFlat")
+theme_override_styles/focus = SubResource("sub9_StyleBoxFlat")
+theme_override_styles/disabled = SubResource("sub10_StyleBoxFlat")
+text = "EXIT"
+
+[node name="VersionLabel" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 96
+offset_top = -52
+offset_right = 760
+offset_bottom = -24
+grow_vertical = 0
+text = "v0.1.0  -  FIRST PLAYABLE FOUNDATION"
+theme_override_colors/font_color = Color(0.62, 0.65, 0.64, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="SettingsMenu" parent="." instance=ExtResource("ext11_SettingsMenu")]

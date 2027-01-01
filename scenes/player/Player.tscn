@@ -1,0 +1,69 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="ext1_playercontroll"]
+[ext_resource type="PackedScene" path="res://assets/characters/kaykit_knight/Knight.glb" id="ext5_Knight"]
+[ext_resource type="Script" path="res://scripts/player/camera_controller.gd" id="ext6_cameracontroll"]
+[ext_resource type="Script" path="res://scripts/player/interaction_system.gd" id="ext7_interactionsys"]
+
+[sub_resource type="CapsuleShape3D" id="sub2_CapsuleShape3D"]
+radius = 0.34
+height = 1.75
+
+[sub_resource type="SphereShape3D" id="sub3_SphereShape3D"]
+radius = 0.22
+
+[sub_resource type="SphereShape3D" id="sub4_SphereShape3D"]
+radius = 1.25
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+floor_max_angle = 0.785398
+floor_snap_length = 0.2
+script = ExtResource("ext1_playercontroll")
+walk_speed = 2.4
+run_speed = 4.4
+character_height = 1.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("sub2_CapsuleShape3D")
+
+[node name="VisualPivot" type="Node3D" parent="."]
+
+[node name="Character" parent="VisualPivot" instance=ExtResource("ext5_Knight")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+script = ExtResource("ext6_cameracontroll")
+mouse_sensitivity = 0.0026
+touch_sensitivity = 0.006
+stick_sensitivity = 2.4
+min_pitch = -1.15
+max_pitch = 0.5
+start_pitch = -0.2
+smoothing = 16
+
+[node name="SpringArm3D" type="SpringArm3D" parent="./CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.15, 0)
+collision_mask = 1
+shape = SubResource("sub3_SphereShape3D")
+spring_length = 3.8
+margin = 0.12
+
+[node name="Camera3D" type="Camera3D" parent="./CameraRig/SpringArm3D"]
+current = true
+fov = 68
+near = 0.08
+far = 80
+
+[node name="InteractionSystem" type="Node3D" parent="."]
+script = ExtResource("ext7_interactionsys")
+
+[node name="Sensor" type="Area3D" parent="./InteractionSystem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./InteractionSystem/Sensor"]
+shape = SubResource("sub4_SphereShape3D")
